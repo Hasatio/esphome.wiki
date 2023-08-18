@@ -1,5 +1,5 @@
 
-## First there should be a yaml file based on the device. for this, open a notepad, copy the text in the example below and edit it according to your needs, go to the "Save as" option from the "File" tab, add ".yaml" to the "File name" section, in addition to any name, and select the "save type" section as "all files". Save to where you want to save by selecting. Or it can be created as described in the "New Yaml" section [here](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15480).
+### First there should be a yaml file based on the device. for this, open a notepad, copy the text in the example below and edit it according to your needs, go to the "Save as" option from the "File" tab, add ".yaml" to the "File name" section, in addition to any name, and select the "save type" section as "all files". Save to where you want to save by selecting. Or it can be created as described in the "New Yaml" section [here](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15480).
 
 ```yaml
 substitutions:
@@ -39,10 +39,10 @@ wifi:
 captive_portal:
 ```
 
-## For the custom component running in the background, the methods in the subpages should be followed.
+### For the custom component running in the background, the methods in the subpages should be followed.
 
 
-## "[ESPHome Homeassistant](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15500)" or "[ESPHome Cli](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15480)" be used to upload programs on the device.
+### "[ESPHome Homeassistant](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15500)" or "[ESPHome Cli](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15480)" be used to upload programs on the device.
 
 # Create/Edit Component Files
 

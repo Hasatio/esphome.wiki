@@ -595,3 +595,105 @@ void myclass::update()
     )
 ```
 
+# Battery (MAX17048)
+
+## Edit "component.h" file:
+
+```c++
+#include "esphome.h"
+```
+
+- Include the sensor library to use
+```c++
+#include <Adafruit_MAX1704X.h>
+```
+
+- Add the required library in the esphome as we will output the log
+```c++
+#include "esphome/core/log.h"
+```
+
+## Edit "component.cpp" file:
+
+```c++
+#include "component.h"
+
+namespace esphome {
+namespace mycomponent {
+```
+
+- Construct in new name. Different naming can be done upon request.
+```c++
+Adafruit_MAX17048 maxlipo;
+```
+
+- It is defined for the pins and frequency that the I2c transmission line uses
+```c++
+#define SDA 21 //sda pin number 21
+#define SCL 22 //scl pin number 22
+#define freq 800000 //frequency 800khz
+```
+
+- Define variables to use
+```c++
+float voltage, percentage;
+```
+```c++
+void myclass::setup()
+{
+```
+
+- Start the i2c line using the "begin" function in the esphome library
+```c++
+    Wire.begin(SDA,SCL,freq);
+```
+
+- Make the setting and start the line using the "begin" function in the sensor library
+```c++
+maxlipo.begin(&Wire);
+```
+```c++
+} //setup
+
+void myclass::loop()
+{
+```
+
+- Get data and assign to variables using the functions(cellVoltage, cellPercent) in the sensor library
+```c++
+    voltage = maxlipo.cellVoltage(); //assigning value to voltage variable
+    percentage = maxlipo.cellPercent(); //assigning value to percentage variable
+```
+
+- Send the data of the variable as the log output
+```c++
+    ESP_LOGD("max17048", "voltage: %f",voltage; //log data of voltage
+    ESP_LOGD("max17048", "percentage: %f",percentage); //log data of percentage
+```
+```c++
+} //loop
+
+void myclass::update()
+{ 
+}
+
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "__init__.py" file:
+
+```python
+   async def to_code(config):
+    var = cg.new_Pvariable(config[CONF_ID])
+    await cg.register_component(var, config)
+```
+
+- To download the library needed by the sensor, write the required library in the "add_library" function in the esphome. The latest version is installed by leaving the version section blank.
+```python
+    cg.add_library(
+        "Adafruit MAX1704X",  #library name
+        "" #version
+    )
+```
+

@@ -170,3 +170,139 @@
       ![image](https://github.com/Hasatio/esphome/assets/17097350/1bfedd55-0416-422c-97f7-1fe6491377ad)
 
 # ESPHome Cli
+
+## Setup
+
+### Windows
+
+- Download Python from [the official site](https://www.python.org/downloads/).
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/cc7558b6-0a6c-4edd-bc46-1085bec090eb)
+
+- Make sure you check “Add Python to PATH”, and go all the way through the installer.
+Log out and back in, or restart your computer. Whichever is easiest.
+Open the start menu and type cmd. Press the enter key.
+In the terminal that comes up, check that Python is installed:
+Note: Do not copy the command containing ">". It shows that this is a command output from the console
+```bash
+python --version
+> Python 3.10.1
+```
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/172103eb-2dbb-4b07-b283-49ea9c7ecf8c)
+
+- Looks good? You can go ahead and install ESPHome:
+```bash
+pip3 install wheel
+pip3 install esphome
+```
+
+- And you should be good to go! You can test that things are properly installed with the following:
+```bash
+esphome version
+> Version: 2021.12.3
+```
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/145e8417-2c31-4550-a500-2d69544d6246)
+
+### Mac
+
+- There are no tested installation instructions for Mac. ESPHome does support Mac & will run with no problem. Contributions are welcome!
+- The process will likely be similar to Windows. You can install Python from the official site, and then install ESPHome with pip3 install esphome. You can then test that things are properly installed with the following:
+```bash
+esphome version
+> Version: 2021.12.3
+```
+
+### Linux
+
+- Your distribution probably already has Python installed. Confirm that it is at least version 3.9:
+```bash
+python3 --version
+> Python 3.9.15
+```
+
+- Looks good? Now create a virtual environment to contain ESPHome and it’s dependencies.
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+- You may or may not see (venv) at the beginning of your prompt depending on your shell configuration. This indicates that you are in the virtual environment.
+- You can go ahead and install ESPHome:
+```bash
+pip3 install esphome
+```
+
+   Caution:
+   - Don’t use sudo with pip. If you do, you’ll run into trouble updating your OS down the road.
+   - For details, see DontBreakDebian. pip install is equivalent to make install in this context. The advice in the article applies to all Linux 
+   distributions, not just Debian.
+   - Some people install ESPHome without the virtual environment, which can lead to issues with PATHs etc. Non virtual environment installations are 
+   considered not “supported” as people end up having to know your exact system setup.
+- At this point, you should be able confirm that ESPHome has been successfully installed:
+```bash
+esphome version
+> Version: 2022.11.4
+```
+
+If you get an error like “Command not found”, you need to add the binary to your PATH using export PATH=$PATH:$HOME/.local/bin.
+To set this permanently, you can run echo 'export PATH=$PATH:$HOME/.local/bin' >> $HOME/.bashrc, then log out and back in.
+
+## New Yaml/Project file
+
+- Open terminal by typing "cmd" on run or start 
+- Run the command below and write where you want the file to be created in the "folder path" section.
+```c++
+cd /d "folder path"
+```
+
+- Run the code below. "test" can be replaced with the name of the file and anything optional.
+```c++
+esphome wizard test.yaml
+```
+
+You can give any name
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/3049f14a-2ea6-4846-af39-71c8cad8f205)
+
+Choose your esp model
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/575ae50f-394c-464f-aef4-19890acc87aa)
+
+Choose your board, example: esp32dev
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/5ae88114-2779-4a6a-ba5b-4e21cc1ca48c)
+
+Type the wifi name
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/781971a1-fe18-40e6-b5fc-8fdfce03bb93)
+
+Type the wifi password
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/4574af38-3ba7-4d3d-bbd7-dff7b2784249)
+
+Optional, encryption for connection is possible.
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/8896724a-a23d-4111-b717-6f6398081fe1)
+
+Yaml file has been created
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/038c4ab6-5ee7-47c9-a499-6d0a9e103e14)
+
+## Upload device
+
+- Open terminal by typing "cmd" on run or start 
+- Run the command below and write where you want the file to be created in the "folder path" section.
+```c++
+cd /d "folder path"
+```
+
+- It can be loaded into esp by typing the command below.
+```c++
+esphome run test.yaml
+```
+
+- When the compile process is completed, if the device is connected to both usb and wifi, it asks which one to use to install the program. preference is personal, desired can be chosen. if it is not connected to usb or wifi connection, it will automatically install using the other option, it does not ask for selection. 
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/9910607d-b035-4fcd-b139-5f4fd2e93333)

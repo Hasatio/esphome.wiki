@@ -458,3 +458,140 @@ void myclass::update()
         "" #version
     )
 ```
+
+# Acceleration (ADXL345)
+
+## Edit "component.h" file:
+
+```c++
+#include "esphome.h"
+```
+
+- Include the sensor library to use
+```c++
+#include <Adafruit_ADXL345_U.h>
+```
+
+- Add the required library in the esphome as we will output the log
+```c++
+#include "esphome/core/log.h"
+```
+
+## Edit "component.cpp" file:
+
+```c++
+#include "component.h"
+
+namespace esphome {
+namespace mycomponent {
+```
+
+- Construct in new name. Different naming can be done upon request.
+```c++
+Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified(12345);
+```
+
+- It is defined for the pins and frequency that the I2c transmission line uses
+```c++
+#define SDA 21 //sda pin number 21
+#define SCL 22 //scl pin number 22
+#define freq 800000 //frequency 800khz
+```
+
+- Define variables to use
+```c++
+float x, y, z;
+double adxlmultiplier;
+
+void myclass::setup()
+{
+```
+
+- Start the i2c line using the "begin" function in the esphome library
+```c++
+    Wire.begin(SDA,SCL,freq);
+```
+
+- Make the setting and start the line using the "begin" function in the sensor library
+```c++
+    accel.begin(ADXL345_DEFAULT_ADDRESS);
+```
+
+- Set the range using the "setRange" function in the sensor library
+```c++
+    /* Set the range to whatever is appropriate for your project */
+    //  ADXL345_RANGE_16_G ///< +/- 16g
+    //  ADXL345_RANGE_8_G  ///< +/- 8g
+    //  ADXL345_RANGE_4_G  ///< +/- 4g
+    //  ADXL345_RANGE_2_G  ///< +/- 2g (default value)
+    accel.setRange(ADXL345_RANGE_2_G);
+```
+
+- Set the data rate using the "setDataRate" function in the sensor library
+```c++
+    //  ADXL345_DATARATE_3200_HZ  ///< 1600Hz Bandwidth   140�A IDD
+    //  ADXL345_DATARATE_1600_HZ  ///<  800Hz Bandwidth    90�A IDD
+    //  ADXL345_DATARATE_800_HZ  ///<  400Hz Bandwidth   140�A IDD
+    //  ADXL345_DATARATE_400_HZ  ///<  200Hz Bandwidth   140�A IDD
+    //  ADXL345_DATARATE_200_HZ  ///<  100Hz Bandwidth   140�A IDD
+    //  ADXL345_DATARATE_100_HZ  ///<   50Hz Bandwidth   140�A IDD
+    //  ADXL345_DATARATE_50_HZ   ///<   25Hz Bandwidth    90�A IDD
+    //  ADXL345_DATARATE_25_HZ   ///< 12.5Hz Bandwidth    60�A IDD
+    //  ADXL345_DATARATE_12_5_HZ ///< 6.25Hz Bandwidth    50�A IDD
+    //  ADXL345_DATARATE_6_25HZ  ///< 3.13Hz Bandwidth    45�A IDD
+    //  ADXL345_DATARATE_3_13_HZ ///< 1.56Hz Bandwidth    40�A IDD
+    //  ADXL345_DATARATE_1_56_HZ ///< 0.78Hz Bandwidth    34�A IDD
+    //  ADXL345_DATARATE_0_78_HZ ///< 0.39Hz Bandwidth    23�A IDD
+    //  ADXL345_DATARATE_0_39_HZ ///< 0.20Hz Bandwidth    23�A IDD
+    //  ADXL345_DATARATE_0_20_HZ ///< 0.10Hz Bandwidth    23�A IDD
+    //  ADXL345_DATARATE_0_10_HZ ///< 0.05Hz Bandwidth    23�A IDD (default value)
+    accel.setDataRate(ADXL345_DATARATE_100_HZ);
+```
+```c++
+} //setup
+
+void myclass::loop()
+{
+```
+
+- Get data and assign to variables using the functions(getX, getY, getZ) in the sensor library. "ADXL345_MG2G_MULTIPLIER" and SENSORS_GRAVITY_STANDARD are constant variables defined in the library and can be changed as desired.
+```c++
+    adxlmultiplier = ADXL345_MG2G_MULTIPLIER * SENSORS_GRAVITY_STANDARD; //assigning the multiplier value to the voltage variable
+    x = accel.getX() * adxlmultiplier; //assigning value to x variable
+    y = accel.getY() * adxlmultiplier; //assigning value to y variable
+    z = accel.getZ() * adxlmultiplier; //assigning value to z variable
+```
+
+- Send the data of the variable as the log output
+```c++
+    ESP_LOGD("adxl345", "x: %f",x); //log data of x
+    ESP_LOGD("adxl345", "y: %f",y); //log data of y
+    ESP_LOGD("adxl345", "z: %f",z); //log data of z
+```
+```c++
+} //loop
+
+void myclass::update()
+{ 
+}
+
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "__init__.py" file:
+
+```python
+   async def to_code(config):
+    var = cg.new_Pvariable(config[CONF_ID])
+    await cg.register_component(var, config)
+```
+
+- To download the library needed by the sensor, write the required library in the "add_library" function in the esphome. The latest version is installed by leaving the version section blank.
+```python
+    cg.add_library(
+        "Adafruit ADXL345", #library name
+        "" #version
+    )
+```
+

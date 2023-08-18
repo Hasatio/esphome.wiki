@@ -698,3 +698,153 @@ void myclass::update()
     )
 ```
 
+# Internal Temperature
+
+## Edit "component.h" file:
+
+```c++
+#include "esphome.h"
+```
+
+- Add the component library in esphome as the component to use is in esphome
+```c++
+#include "esphome/core/component.h"
+```
+
+- Add the required library in the esphome as we will output the log
+```c++
+#include "esphome/core/log.h"
+```
+
+## Edit "component.cpp" file:
+
+```c++
+#include "component.h"
+```
+
+- Get function definition
+```c++
+extern "C" 
+{
+uint8_t temprature_sens_read();
+}
+```
+```c++
+namespace esphome {
+namespace mycomponent {
+```
+
+- Define variables to use
+```c++
+float temperature = NAN;
+```
+```c++
+void myclass::loop()
+{
+```
+
+- Assign the temperature data from the function to the variable named "raw"
+```c++
+    uint8_t raw = temprature_sens_read();
+```
+
+- Convert from fahrenheit to celsius using the "raw" value and make the necessary conversion, assign it to the "temperature" variable
+```c++
+    temperature = (raw - 32) / 1.8f;
+```
+
+- Send the data of the variable as the log output.
+```c++
+    ESP_LOGD("temp", "Temperature: %.1f",temperature); //log data of temperature
+```
+```c++
+} //loop
+
+void myclass::update()
+{ 
+}
+
+} //namespace mycomponent
+} //namespace esphome
+```
+
+# Bluetooth
+
+## Edit "component.h" file:
+
+```c++
+#include "esphome.h"
+```
+
+- Add bluetooth Arduino library as component will be used
+```c++
+#include <BluetoothSerial.h>
+```
+
+## Edit "component.cpp" file:
+
+```c++
+#include "component.h"
+
+namespace esphome {
+namespace mycomponent {
+```
+
+- Set the variable containing the bluetooth device name to "ESP32"
+```c++
+    String btname = "ESP32";
+```
+```c++
+void myclass::setup()
+{
+```
+
+- Make the setting and start the line using the "begin" function in the sensor library
+```c++
+    SerialBT.begin(btname);
+```
+```c++
+} //setup
+
+void myclass::loop()
+{
+```
+
+- Combine [pressure](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15620), [acceleration](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15640), [battery](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15720) and [temperature](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15740) datas
+```c++
+    data = data + String(x) + "," + String(y) + "," + String(z) + "," + String(voltage) + "," + String(percentage) + "," + String(temperature);
+```
+
+- Send "data" via bluetooth using the "println" function in the sensor library
+```c++
+    SerialBT.println(data);
+```
+```c++
+    data = "";
+
+} //loop
+
+void myclass::update()
+{ 
+}
+
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "__init__.py" file:
+
+```python
+   async def to_code(config):
+    var = cg.new_Pvariable(config[CONF_ID])
+    await cg.register_component(var, config)
+```
+
+- To download the library needed by the sensor, write the required library in the "add_library" function in the esphome. The latest version is installed by leaving the version section blank.
+```python
+cg.add_library(
+        "BluetoothSerial",  #library name
+        "" #version
+    )
+```
+

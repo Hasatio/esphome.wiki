@@ -1,4 +1,5 @@
 # First there should be a yaml file based on the device.
+
 For this, open a notepad, copy the text in the example below and edit it according to your needs, go to the "Save as" option from the "File" tab, add ".yaml" to the "File name" section, in addition to any name, and select the "save type" section as "all files". Save to where you want to save by selecting. Or it can be created as described in the "New Yaml" section [here](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15480).
 
 ```yaml
@@ -263,6 +264,7 @@ async def to_code(config):
 ```
 
 ### By adding the following to the yaml file, the component will be added
+
 ```yaml
 external_components:
     - source: github://Hasatio/esphome@main
@@ -273,3 +275,186 @@ external_components:
 mycomponent:
 ```
 
+# Pressure (ADS1115)
+
+## Edit "component.h" file:
+
+```c++
+#include "esphome.h"
+```
+
+- Include the sensor library to use
+```c++
+#include <Adafruit_ADS1X15.h>
+```
+
+- Add the required library in the esphome as we will output the log
+```c++
+#include "esphome/core/log.h"
+```
+
+## Edit "component.cpp" file:
+
+```c++
+#include "component.h"
+
+namespace esphome {
+namespace mycomponent {
+```
+
+- It was construct with enough new names to be used. Different naming can be made upon request.(ads1, ads2 ...)
+```c++
+Adafruit_ADS1115 ads1; //construction of first ads1115
+Adafruit_ADS1115 ads2; //construction of secon ads1115
+Adafruit_ADS1115 ads3; //construction of third ads1115
+Adafruit_ADS1115 ads4; //construction of fourth ads1115
+```
+
+- It is defined for the pins and frequency that the I2c transmission line uses
+```c++
+#define SDA 21 //sda pin number 21
+#define SCL 22 //scl pin number 22
+#define freq 800000 //frequency 800khz
+```
+
+- The i2c connection address used is defined
+```c++
+#define address1 0x48 //first ads1115 address
+#define address2 0x49 //second ads1115 address
+#define address3 0x4a //third ads1115 address
+#define address4 0x4b //fourth ads1115 address
+```
+
+- Define variables to use
+```c++
+uint16_t adc[16];
+float volts[16];
+String data = "";
+```
+```c++
+void myclass::setup()
+{
+```
+
+- Start the i2c line using the "begin" function in the esphome library
+```c++
+    Wire.begin(SDA,SCL,freq);
+```
+
+- Make the setting and start the line using the "begin" function in the sensor library
+```c++
+    ads1.begin(address1,&Wire);
+    ads2.begin(address2,&Wire);
+    ads3.begin(address3,&Wire);
+    ads4.begin(address4,&Wire);
+```
+
+- Set the gain using the "setGain" function in the sensor library
+```c++
+    // The ADC input range (or gain) can be changed via the following
+    // functions, but be careful never to exceed VDD +0.3V max, or to
+    // exceed the upper and lower limits if you adjust the input range!
+    // Setting these values incorrectly may destroy your ADC!
+    //
+    //                                            ADS1015          ADS1115
+    //                                            -------          -------
+    // (GAIN_TWOTHIRDS)  // 2/3x gain +/- 6.144V  1 bit = 3mV      0.1875mV (default)
+    // (GAIN_ONE)        // 1x gain   +/- 4.096V  1 bit = 2mV      0.125mV
+    // (GAIN_TWO)        // 2x gain   +/- 2.048V  1 bit = 1mV      0.0625mV
+    // (GAIN_FOUR)       // 4x gain   +/- 1.024V  1 bit = 0.5mV    0.03125mV
+    // (GAIN_EIGHT)      // 8x gain   +/- 0.512V  1 bit = 0.25mV   0.015625mV
+    // (GAIN_SIXTEEN)    // 16x gain  +/- 0.256V  1 bit = 0.125mV  0.0078125mV
+    ads1.setGain(GAIN_ONE); 
+    ads2.setGain(GAIN_ONE); 
+    ads3.setGain(GAIN_ONE);
+    ads4.setGain(GAIN_ONE);
+```
+
+- Set the sampling per second using the "setDataRate" function in the sensor library
+```c++
+    // RATE_ADS1115_8SPS (0x0000)   ///< 8 samples per second
+    // RATE_ADS1115_16SPS (0x0020)  ///< 16 samples per second
+    // RATE_ADS1115_32SPS (0x0040)  ///< 32 samples per second
+    // RATE_ADS1115_64SPS (0x0060)  ///< 64 samples per second
+    // RATE_ADS1115_128SPS (0x0080) ///< 128 samples per second (default)
+    // RATE_ADS1115_250SPS (0x00A0) ///< 250 samples per second
+    // RATE_ADS1115_475SPS (0x00C0) ///< 475 samples per second
+    // RATE_ADS1115_860SPS (0x00E0) ///< 860 samples per second    
+    ads1.setDataRate(RATE_ADS1115_860SPS);
+    ads2.setDataRate(RATE_ADS1115_860SPS);
+    ads3.setDataRate(RATE_ADS1115_860SPS);
+    ads4.setDataRate(RATE_ADS1115_860SPS);
+```
+```c++
+} //setup
+
+void myclass::loop()
+{
+```
+
+- For each ads1115 and each channel, get the data with the "readADC_SingleEnded" function in the library in the sensor and assign them to the required variable by performing the voltage conversion using the "computeVolts" function in the library.
+```c++
+    for(int i=0;i<4;i++) //first ads1115
+    {
+      adc[i] = ads1.readADC_SingleEnded(i%4);
+      volts[i] = ads1.computeVolts(adc[i]);
+      data = data + String(volts[i]) + ",";
+    }
+
+    for(int i=4;i<8;i++) //second ads1115
+    {
+      adc[i] = ads2.readADC_SingleEnded(i%4);
+      volts[i] = ads2.computeVolts(adc[i]);
+      data = data + String(volts[i]) + ",";
+    }
+
+    for(int i=8;i<12;i++) //third ads1115
+    {
+      adc[i] = ads3.readADC_SingleEnded(i%4);
+      volts[i] = ads3.computeVolts(adc[i]);
+      data = data + String(volts[i]) + ",";
+    }
+
+    for(int i=12;i<16;i++) //fourth ads1115
+    {
+      adc[i] = ads4.readADC_SingleEnded(i%4);
+      volts[i] = ads4.computeVolts(adc[i]);
+      data = data + String(volts[i]) + ",";
+    }
+```
+
+- Send the data of the variable as the log output
+```c++
+    ESP_LOGD("ads1115", "data: %s",data); //log data of data
+```
+
+- Reset the "data" so that the new values are correct in the next loop
+```c++
+    data = "";
+```
+```c++
+} //loop
+
+void myclass::update()
+{ 
+}
+
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "__init__.py" file:
+
+```python
+   async def to_code(config):
+    var = cg.new_Pvariable(config[CONF_ID])
+    await cg.register_component(var, config)
+```
+
+- To download the library needed by the sensor, write the required library in the "add_library" function in the esphome. The latest version is installed by leaving the version section blank.
+```python
+    cg.add_library(
+        "Adafruit ADS1X15", #library name
+        "" #version
+    )
+```

@@ -62,6 +62,7 @@ In "esphome/components" create the component file (mycomponent) and inside it th
    - It should look like this at the end.
 ![image](https://github.com/Hasatio/esphome/assets/17097350/54369617-7281-4ebe-a21c-41fc6cdd0872)
 
+
 2. Using repository or clone files of existing custom component from github
    - Files can be accessed ready-made from "esphome/components" by clicking "Code" on the top right and selecting "Clone", "Open with GitHub Desktop" or "Download ZIP"
 ![image](https://github.com/Hasatio/esphome/assets/17097350/53ae70dd-9ece-4dbb-b0cd-6bba39d4265c)

@@ -848,3 +848,342 @@ cg.add_library(
     )
 ```
 
+# Output (This section is made for learning only, it is not used in the system)
+
+## Edit "component.h" file:
+
+```c++
+#include "esphome.h"
+```
+
+- Add the component library as the component to be used is from esphome
+```c++
+#include "esphome/core/component.h"
+```
+
+- Add the required library in the esphome as we will output the log
+```c++
+#include "esphome/core/log.h"
+```
+```c++
+namespace esphome {
+namespace mycomponent {
+
+class myclass: public PollingComponent
+{
+public:
+
+void setup() override;
+
+void loop() override;
+
+void update() override;
+```
+
+- Create the cutom function
+```c++
+void myoutput(float o);
+```
+```c++
+}; //class myclass
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "component.cpp" file:
+
+```c++
+#include "component.h"
+
+namespace esphome {
+namespace mycomponent {
+```
+
+- Set what the function will do
+```c++
+void myclass::myoutput(float o)
+{
+    myout = o;
+}
+```
+```c++
+void myclass::loop()
+{ 
+```
+
+- Send the data of the variable as the log output.
+```c++
+    ESP_LOGD("out", "Output: %.1f",myout); //log data of myout
+```
+```c++
+} //loop
+
+void myclass::update()
+{ 
+}
+
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "__init__.py" file:
+
+```python
+import esphome.codegen as cg
+import esphome.config_validation as cv
+from esphome.const import (CONF_ID)
+```
+
+- Define the variable "output" in the component to be used on the esphome.
+```python
+CONF_MY_OUTPUT = "output"
+```
+```python
+component_ns = cg.esphome_ns.namespace("mycomponent")
+Myclass = component_ns.class_("myclass", cg.Component)
+
+CONFIG_SCHEMA = (
+    cv.Schema(
+        {
+            cv.GenerateID(): cv.declare_id(Myclass),
+```
+
+- Define that it is contained in the component and contains data in the form of floats.
+```python
+            cv.Optional(CONF_MY_OUTPUT): cv.float_,
+```
+```python
+        }
+    )
+    .extend(cv.COMPONENT_SCHEMA)
+)
+
+async def to_code(config):
+    var = cg.new_Pvariable(config[CONF_ID])
+    await cg.register_component(var, config)
+```
+
+- Define the "output" in the component defined in esphome to the "myoutput" function and transfer the data from the esphome to the function.
+```python
+    if CONF_MY_OUTPUT in config:
+        cg.add(var.myoutput(config[CONF_MY_OUTPUT]))
+```
+
+## Edit yaml file as below:
+
+```yaml
+mycomponent:
+  id: "anything"
+  output: 1.0 #The number can be changed as desired.
+```
+
+# Sensor (This section is made for learning only, it is not used in the system)
+
+## Edit "component.h" file:
+
+```c++
+#include "esphome.h"
+```
+
+- Add the sensor library as the sensor to be used is from esphome
+```c++
+#include "esphome/components/sensor/sensor.h"
+```
+```c++
+namespace esphome {
+namespace mycomponent {
+
+class myclass: public PollingComponent
+{
+public:
+```
+
+- Create the "mysensor" function for the sensor
+```c++
+void mysensor(sensor::Sensor *mysens)
+{ 
+    mysens_ = mysens;
+}
+```
+
+- Create the sensor's variable, protected inside the class.
+```c++
+protected:
+
+sensor::Sensor *mysens_{nullptr};
+```
+```c++
+}; //class myclass
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "component.cpp" file:
+
+```c++
+#include "component.h"
+
+namespace esphome {
+namespace mycomponent {
+```
+
+- Define a counter variable that counts total data
+```c++
+    uint64_t counter = 0;
+```
+```c++
+void myclass::loop()
+{  
+```
+
+- Increment the counter every cycle
+```c++
+    counter += 1;
+```
+
+- Send counter information to sensor variable
+```c++
+    if (this->mysens_ != nullptr) this->mysens_->publish_state(counter);
+```
+```c++
+} //loop
+
+void Myi2c::update()
+{ 
+}
+
+} //namespace mycomponent
+} //namespace esphome
+```
+
+## Edit "__init__.py" file:
+
+```python
+import esphome.codegen as cg
+import esphome.config_validation as cv
+from esphome.const import (CONF_ID)
+```
+
+- Autoload and open multi configuration for use sensor configuration(for [sensor.py](http://sensor.py/))
+```python
+AUTO_LOAD = ["sensor"]
+MULTI_CONF = True
+```
+
+- Make the definitions to be used for the sensor
+```python
+CONF_MY_SENSOR = "sample"
+UNIT_SENSOR = "data"
+```
+```python
+component_ns = cg.esphome_ns.namespace("mycomponent")
+Myclass = component_ns.class_("myclass", cg.Component)
+
+CONFIG_SCHEMA = (
+    cv.Schema(
+        {
+            cv.GenerateID(): cv.declare_id(Myclass),
+        }
+    )
+    .extend(cv.COMPONENT_SCHEMA)
+)
+
+async def to_code(config):
+    var = cg.new_Pvariable(config[CONF_ID])
+    await cg.register_component(var, config)
+```
+
+## Create a new file named "sensor.py" as create and edit "__init__.py" in the [link](https://github.com/Hasatio/esphome/wiki/Custom-Component#now-edit-initpy-file-for-the-component-definition). Similarly, make additions to the file.
+
+```python
+import esphome.codegen as cg
+import esphome.config_validation as cv
+from esphome.const import (CONF_ID)
+```
+
+- Add the sensor library as the sensor to be used is from esphome
+```python
+from esphome.components import sensor
+```
+
+- Get variables to use from file "__init__.py"
+```python
+from . import component_ns, Myclass, CONF_MY_SENSOR, UNIT_SENSOR
+```
+
+- Require component identification required for sensor use.
+```python
+DEPENDENCIES = ["mycomponent"]
+```
+```python
+CONFIG_SCHEMA = (
+    cv.Schema(
+        {
+            cv.GenerateID(): cv.use_id(Myclass),
+```
+
+- Set what is contained in the sensor structure. In addition to the id information, set the unit in the sensor's output information and the number of digits after the decimal point numerically.
+```python
+            cv.Optional(CONF_MY_SENSOR): sensor.sensor_schema(
+                unit_of_measurement=UNIT_SENSOR,
+                accuracy_decimals=0,
+```
+```python
+            ),
+        }
+    )
+)
+```
+
+- Create the sensor function and associate it with the "mysensor" function defined in "component.h".
+```python
+async def to_code(config):
+    parent = await cg.get_variable(config[CONF_ID])
+
+    if CONF_MY_SAMPLE in config:
+        sens = await sensor.new_sensor(config[CONF_MY_SENSOR])
+        cg.add(parent.mysensor(sens))
+```
+
+### The latest file content should look like this:
+
+sensor.py:
+
+```python
+import esphome.codegen as cg
+import esphome.config_validation as cv
+from esphome.components import sensor
+from esphome.const import (CONF_ID)
+from . import component_ns, Myclass, CONF_MY_SENSOR, UNIT_SENSOR
+
+DEPENDENCIES = ["mycomponent"]
+
+CONFIG_SCHEMA = (
+    cv.Schema(
+        {
+            cv.GenerateID(): cv.use_id(Myclass),
+            cv.Optional(CONF_MY_SENSOR): sensor.sensor_schema(
+                unit_of_measurement=UNIT_SENSOR,
+                accuracy_decimals=0,
+            ),
+        }
+    )
+)
+
+async def to_code(config):
+    parent = await cg.get_variable(config[CONF_ID])
+
+    if CONF_MY_SAMPLE in config:
+        sens = await sensor.new_sensor(config[CONF_MY_SENSOR])
+        cg.add(parent.mysensor(sens))
+```
+
+### Edit yaml file as below:
+
+```yaml
+sensor:
+  - platform: mycomponent
+    mysensor:
+      id: "any id"
+      name: "any name" # sensor output information will appear with this name
+```

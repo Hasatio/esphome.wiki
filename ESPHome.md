@@ -26,7 +26,7 @@
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/51b7ea62-2cd7-43e2-9284-d4072f47d6d0)
 
-### Click "OPEN ESPHOME WEB" to go to [web.esphome.io/?dashboard_wizard](http://web.esphome.io/?dashboard_wizard)
+### Click "OPEN ESPHOME WEB" to go to [link](http://web.esphome.io/?dashboard_wizard)
 - Click "CONNECT"
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/cf3f1814-9165-422e-a180-c45815b89622)

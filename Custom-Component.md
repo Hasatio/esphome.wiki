@@ -40,7 +40,7 @@ wifi:
 captive_portal:
 ```
 
-## "[ESPHome Homeassistant](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15500)" or "[ESPHome Cli](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15480)" be used to upload programs on the device.
+## "[ESPHome Homeassistant](https://github.com/Hasatio/esphome/wiki/ESPHome#esphome-homeassistant)" or "[ESPHome Cli](https://github.com/Hasatio/esphome/wiki/ESPHome#esphome-cli)" be used to upload programs on the device.
 
 # Create/Edit Component Files
 

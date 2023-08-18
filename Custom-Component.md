@@ -810,7 +810,7 @@ void myclass::loop()
 {
 ```
 
-- Combine [pressure](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15620), [acceleration](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15640), [battery](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15720) and [temperature](https://app.clickup.com/20452079/v/dc/kg4qf-2645/kg4qf-15740) datas
+- Combine [pressure](https://github.com/Hasatio/esphome/wiki/Custom-Component#pressure-ads1115), [acceleration](https://github.com/Hasatio/esphome/wiki/Custom-Component#acceleration-adxl345), [battery](https://github.com/Hasatio/esphome/wiki/Custom-Component#battery-max17048) and [temperature](https://github.com/Hasatio/esphome/wiki/Custom-Component#internal-temperature) datas
 ```c++
     data = data + String(x) + "," + String(y) + "," + String(z) + "," + String(voltage) + "," + String(percentage) + "," + String(temperature);
 ```

@@ -15,6 +15,7 @@
 
    ![image](https://github.com/Hasatio/esphome/assets/17097350/4ed5b5f9-ffa5-4ae5-822f-55c631e2f769)
 
+
 ## Add Device
 
 - Open Home Assistant - ESPHome and Click "NEW DEVICE"

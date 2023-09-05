@@ -1,4 +1,4 @@
-# ESPHome Homeassistant (Homeassistant is needed)
+# ESPHome Homeassistant ([Homeassistant](https://github.com/Hasatio/esphome/wiki/Home-Assistant) is needed)
 
 ## Setup
 

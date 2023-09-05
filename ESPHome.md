@@ -1,4 +1,4 @@
-# ESPHome Homeassistant
+# ESPHome Homeassistant (Homeassistant is needed)
 
 ## Setup
 

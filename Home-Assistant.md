@@ -1,4 +1,5 @@
-# VM Home Assistant OS
+## Home Assistant can be installed in two different ways:
+# 1. VM Home Assistant OS
 
 First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 
 Open the program and click New
@@ -68,7 +69,7 @@ After opening, open the ipv4 address and ":8123" added to the end in the browser
 
 Finish.
 
-# Debian Home Assistant Supervised
+# 2. Debian Home Assistant Supervised
 
 ## Setup Debian GNU/Linux
 

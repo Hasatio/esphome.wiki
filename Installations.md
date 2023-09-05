@@ -1,5 +1,6 @@
-> # Esphome can be installed in two different ways:
+> Esphome can be installed in two different ways:
 
+<sub>Home Assistant can be installed in two different ways:</sub>
 # 1. VM Home Assistant OS
 
 First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 
@@ -70,7 +71,7 @@ After opening, open the ipv4 address and ":8123" added to the end in the browser
 
 Finish.
 
-# 2) Debian Home Assistant Supervised
+# 2. Debian Home Assistant Supervised
 
 ## Setup Debian GNU/Linux
 

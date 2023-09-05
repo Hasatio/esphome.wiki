@@ -1,6 +1,6 @@
 > Esphome can be installed in two different ways:
 
-<sub>Home Assistant can be installed in two different ways:</sub>
+<sub># Home Assistant can be installed in two different ways:</sub>
 # 1. VM Home Assistant OS
 
 First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 

@@ -2,7 +2,7 @@
 
 ## Setup
 
-- Click for add-on[link](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome&repository_url=https%3A%2F%2Fgithub.com%2Fesphome%2Fhome-assistant-addon)
+- Click for add-on [link](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome&repository_url=https%3A%2F%2Fgithub.com%2Fesphome%2Fhome-assistant-addon)
    - Click "OPEN LINK"
 
    ![image](https://github.com/Hasatio/esphome/assets/17097350/4be2958d-021a-4b6b-86f3-ddfccb181861)

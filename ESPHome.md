@@ -1,3 +1,4 @@
+# ESPHome can be installed in two different ways:
 # ESPHome Cli
 
 ## Setup

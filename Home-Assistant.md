@@ -86,6 +86,7 @@
    ![image](https://github.com/Hasatio/esphome/assets/17097350/493aa749-19be-466f-ab90-6eb1a9c56ea3)
 
 - Click "Finish"
+
 ![image](https://github.com/Hasatio/esphome/assets/17097350/0c873a46-8a2f-43cf-8430-23f16dba2399)
 
 - Select the created virtual machine from the left side and open Settings 
@@ -109,6 +110,7 @@ If the virtual machine started automatically or if the installation started clic
 ![image](https://github.com/Hasatio/esphome/assets/17097350/165bce71-9aed-4966-a56c-b6d045416a42)
 
 - Click enter for "Finish the installation"
+
 If it gives an error, click on the cross and click on "power off the machine" and then start the machine.
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/72b2836d-1fe2-44d1-b1d3-e35b945b736d)

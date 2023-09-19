@@ -3,7 +3,8 @@
 
 ## Setup
 
-### Windows
+### Windows 
+<details open>
 
 - Download Python from [the official site](https://www.python.org/downloads/).
 
@@ -34,8 +35,10 @@ esphome version
 ```
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/145e8417-2c31-4550-a500-2d69544d6246)
+</details>
 
 ### Mac
+<details>
 
 - There are no tested installation instructions for Mac. ESPHome does support Mac & will run with no problem. Contributions are welcome!
 - The process will likely be similar to Windows. You can install Python from the official site, and then install ESPHome with pip3 install esphome. You can then test that things are properly installed with the following:
@@ -43,8 +46,10 @@ esphome version
 esphome version
 > Version: 2021.12.3
 ```
+</details>
 
 ### Linux
+<details>
 
 - Your distribution probably already has Python installed. Confirm that it is at least version 3.9:
 ```bash
@@ -78,6 +83,7 @@ esphome version
 
 If you get an error like “Command not found”, you need to add the binary to your PATH using export PATH=$PATH:$HOME/.local/bin.
 To set this permanently, you can run echo 'export PATH=$PATH:$HOME/.local/bin' >> $HOME/.bashrc, then log out and back in.
+</details>
 
 ## New Yaml/Project file
 

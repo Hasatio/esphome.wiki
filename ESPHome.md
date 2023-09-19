@@ -145,8 +145,8 @@ esphome run test.yaml
 
 </details>
 
-<details>
 # 2. ESPHome Homeassistant
+<details>
 
 ## Setup ([Homeassistant](https://github.com/Hasatio/esphome/wiki/Home-Assistant) is needed)
 

@@ -28,7 +28,7 @@
 
    ![image](https://github.com/Hasatio/esphome/assets/17097350/3c51c4aa-7edc-43bc-a83d-ed65512a8a7f)
 
-- Click Finish
+- Click "Finish"
 
 - Select the created virtual machine from the left side and open Settings
 
@@ -69,8 +69,8 @@
    ![image](https://github.com/Hasatio/esphome/assets/17097350/f19f5cd2-3780-4b52-8ff6-65f238f19fe5)
 
 - In unattended guest OS install setup:
-   - "username and password" sections can be edited as desired
-   - The "additional options" section can be edited as desired
+   - "Username and password" sections can be edited as desired
+   - The "Additional options" section can be edited as desired
 
    ![image](https://github.com/Hasatio/esphome/assets/17097350/81df39fb-429f-4c31-bd80-3db4ff176766)
 
@@ -81,18 +81,18 @@
    ![image](https://github.com/Hasatio/esphome/assets/17097350/3416b174-e539-4015-a544-aa9c5aa35419)
 
 - In hard disk:
-   - Click on "create a virtual hard disk now" and you can leave the hard disk location and size at the standard setting or change them as desired.
+   - Click on "Create a virtual hard disk now" and you can leave the hard disk location and size at the standard setting or change them as desired.
 
    ![image](https://github.com/Hasatio/esphome/assets/17097350/493aa749-19be-466f-ab90-6eb1a9c56ea3)
 
-- Click Finish
-
+- Click "Finish"
 ![image](https://github.com/Hasatio/esphome/assets/17097350/0c873a46-8a2f-43cf-8430-23f16dba2399)
 
 - Select the created virtual machine from the left side and open Settings 
+
 If the virtual machine started automatically or if the installation started click on the cross and click a "turn off the machine's power". Adjust the virtual machine settings while the virtual machine is turned off
 
-![image](https://github.com/Hasatio/esphome/assets/17097350/43525fd1-8ac1-490a-aada-d5139bdeb49a)
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/83ac93c2-38ef-4668-9aa2-7dcb457bd1bb)
 
    - Click Network and select the attached to section bridge adapter from any adapter section
 
@@ -100,9 +100,9 @@ If the virtual machine started automatically or if the installation started clic
 
    ![image](https://github.com/Hasatio/esphome/assets/17097350/555b3cfd-0a2a-4526-8e39-65737cda1554)
 
-- When all is done, Click Start and open it
+- When all is done, Click "Start" and open it
 
-![image](https://github.com/Hasatio/esphome/assets/17097350/ce0b88e0-231f-4e48-8a81-a88f9842d118)
+![image](https://github.com/Hasatio/esphome/assets/17097350/c7ca8cc9-6790-4898-a776-8311357d38c2)
 
 - Wait for the installation to complete
 

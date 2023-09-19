@@ -108,10 +108,9 @@ If the virtual machine started automatically or if the installation started clic
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/165bce71-9aed-4966-a56c-b6d045416a42)
 
-![image](https://github.com/Hasatio/esphome/assets/17097350/7419606e-9474-44d5-ba5d-fe607d55490f)
-
 - Click enter for "Finish the installation"
-If the installation started click on the cross and click a "turn off the machine's power"
+If it gives an error, click on the cross and click on "power off the machine" and then start the machine.
+
 ![image](https://github.com/Hasatio/esphome/assets/17097350/72b2836d-1fe2-44d1-b1d3-e35b945b736d)
 
 - Virtual linux debian machine ready

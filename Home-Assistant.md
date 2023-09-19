@@ -1,6 +1,6 @@
 ## Home Assistant can be installed in two different ways:
 # 1. VM Home Assistant OS
-
+<details>
 - First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 
 
 - Open the program and click New
@@ -52,8 +52,10 @@
 ![image](https://github.com/Hasatio/esphome/assets/17097350/9d6f5608-69e0-4551-bffc-eef259465b8f)
 
 - Finish.
+</details>
 
 # 2. Debian Home Assistant Supervised
+<details>
 
 ## Setup Debian GNU/Linux
 
@@ -219,5 +221,6 @@ and try again
 ```bash
 sudo dpkg -i file-name
 ```
+</details>
 
 </details>

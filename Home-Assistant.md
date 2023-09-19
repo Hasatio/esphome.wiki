@@ -61,6 +61,7 @@
 - Open the program and click New
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/ab33f1d8-3fb5-4e24-a825-f30ae62b78c2)
+![image](https://github.com/Hasatio/esphome/assets/17097350/274f04bd-078e-400b-b8d9-21beb7eba96b)
 
 - In the virtual machine name and operating system:
    - Choose any name and folder path. 
@@ -78,16 +79,18 @@
    - Select the minimum standard setting 1 core 2gb ram or optional more
    - Enable efi (optional)
 
-   ![image](https://github.com/Hasatio/esphome/assets/17097350/f3df1440-d291-4995-b6fe-c7b4bf32ef91)
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/3416b174-e539-4015-a544-aa9c5aa35419)
 
 - In hard disk:
    - Click on "create a virtual hard disk now" and you can leave the hard disk location and size at the standard setting or change them as desired.
 
-   ![image](https://github.com/Hasatio/esphome/assets/17097350/e7bc66cf-d36b-427e-98dc-d1965a7bf205)
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/493aa749-19be-466f-ab90-6eb1a9c56ea3)
 
 - Click Finish
 
-- Select the created virtual machine from the left side and open Settings
+![image](https://github.com/Hasatio/esphome/assets/17097350/0c873a46-8a2f-43cf-8430-23f16dba2399)
+
+- Select the created virtual machine from the left side and open Settings (if the virtual system started automatically send a shutdown signal, do it while it is off)
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/43525fd1-8ac1-490a-aada-d5139bdeb49a)
 

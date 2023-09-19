@@ -60,8 +60,7 @@
 - First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 
 - Open the program and click New
 
-![image](https://github.com/Hasatio/esphome/assets/17097350/ab33f1d8-3fb5-4e24-a825-f30ae62b78c2)
-![image](https://github.com/Hasatio/esphome/assets/17097350/274f04bd-078e-400b-b8d9-21beb7eba96b)
+![image](https://github.com/Hasatio/esphome/assets/17097350/8559e878-dc60-49ce-b8a2-65595ef9e5e5)
 
 - In the virtual machine name and operating system:
    - Choose any name and folder path. 
@@ -90,7 +89,8 @@
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/0c873a46-8a2f-43cf-8430-23f16dba2399)
 
-- Select the created virtual machine from the left side and open Settings (if the virtual system started automatically send a shutdown signal, do it while it is off)
+- Select the created virtual machine from the left side and open Settings 
+If the virtual machine started automatically or if the installation started click on the cross and click a "turn off the machine's power". Adjust the virtual machine settings while the virtual machine is turned off
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/43525fd1-8ac1-490a-aada-d5139bdeb49a)
 
@@ -98,17 +98,23 @@
 
    - Select your own internet from the name section
 
-   ![image](https://github.com/Hasatio/esphome/assets/17097350/2c80c2c8-cc6b-40d7-9794-c42bbc5b3f41)
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/555b3cfd-0a2a-4526-8e39-65737cda1554)
 
 - When all is done, Click Start and open it
 
-![image](https://github.com/Hasatio/esphome/assets/17097350/1d70f6cd-b5b8-4425-9ac9-0b56b20411ae)
+![image](https://github.com/Hasatio/esphome/assets/17097350/ce0b88e0-231f-4e48-8a81-a88f9842d118)
 
-- Wait for it to open
+- Wait for the installation to complete
 
-![image](https://github.com/Hasatio/esphome/assets/17097350/d8acc3c2-677a-42bb-b395-56e1e0322785)
+![image](https://github.com/Hasatio/esphome/assets/17097350/165bce71-9aed-4966-a56c-b6d045416a42)
 
-- Virtual linux debian ready
+![image](https://github.com/Hasatio/esphome/assets/17097350/7419606e-9474-44d5-ba5d-fe607d55490f)
+
+- Click enter for "Finish the installation"
+If the installation started click on the cross and click a "turn off the machine's power"
+![image](https://github.com/Hasatio/esphome/assets/17097350/72b2836d-1fe2-44d1-b1d3-e35b945b736d)
+
+- Virtual linux debian machine ready
 
 ## Commands:
 

@@ -196,7 +196,7 @@ sudo dpkg -i file-name
 ```
 
 - Copy the [link](https://github.com/home-assistant/supervised-installer/releases/) to the latest version of the homeassistant-supervised file 
-> example: wgethttps://github.com/home-assistant/supervised-installer/releases/download/1.4.1/homeassistant-supervised.deb
+> example: wget https://github.com/home-assistant/supervised-installer/releases/download/1.4.1/homeassistant-supervised.deb
 ```bash
 wget link -O homeassistant-supervised.deb
 ```
@@ -209,7 +209,15 @@ sudo dpkg -i file-name
 
 <details>
   <summary> Error solution: "lsb_release: command not found" </summary>
+
+```bash
 apt-get update && apt-get install -y lsb-release && apt-get clean all
+```
+
 and try again
+
+```bash
 sudo dpkg -i file-name
+```
+
 </details>

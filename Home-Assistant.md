@@ -1,83 +1,115 @@
 ## Home Assistant can be installed in two different ways:
 # 1. VM Home Assistant OS
 
-First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 
-Open the program and click New
+- First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 
 
+- Open the program and click New
 
+![image](https://github.com/Hasatio/esphome/assets/17097350/4b7ae1d4-093d-47b5-8048-28a90066b8f7)
 
+- In the name and operating system:
+   - Choose any name and folder path. 
+   - Choose type Linux and choose version you want
 
-In the name and operating system:
-Choose any name and folder path. 
-Choose type Linux and choose version you want 
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/019dfc33-fc9e-410d-8dd4-4a425f2e1a07)
 
+- In hardware:
+   - Select the minimum standard setting 1 core 2gb ram or optional more
+   - Enable efi (optional)
 
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/f3df1440-d291-4995-b6fe-c7b4bf32ef91)
 
+- In hard disk:
+   - Select the use an existing virtual hard disk file section and click on the "file a virtual hard disk" section to the right 
 
-In hardware:
-Select the minimum standard setting 1 core 2gb ram or optional more
-Enable efi
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/e7bc66cf-d36b-427e-98dc-d1965a7bf205)
 
+   - Click New and select the downloaded [haos](https://github.com/home-assistant/operating-system/releases/) file
 
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/3c51c4aa-7edc-43bc-a83d-ed65512a8a7f)
 
+- Click Finish
 
-In hard disk:
-Select the use an existing virtual hard disk file section and click a virtual hard disk file section 
+- Select the created virtual machine from the left side and open Settings
 
+![image](https://github.com/Hasatio/esphome/assets/17097350/43525fd1-8ac1-490a-aada-d5139bdeb49a)
 
+   - Click Network and select the attached to section bridge adapter from any adapter section
+   - Select your own internet from the name section
 
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/2c80c2c8-cc6b-40d7-9794-c42bbc5b3f41)
 
-Click New and select the downloaded [haos](https://github.com/home-assistant/operating-system/releases/) file from the 
+- When all is done, Click Start and open it
 
+![image](https://github.com/Hasatio/esphome/assets/17097350/1d70f6cd-b5b8-4425-9ac9-0b56b20411ae)
 
+- Wait for it to open
 
+![image](https://github.com/Hasatio/esphome/assets/17097350/8c6ca210-e840-413a-88a3-92df1a13096b)
 
-Click Finish
+- After opening, open the ipv4 address and ":8123" added to the end in the browser and homeassistant is ready to use
 
+![image](https://github.com/Hasatio/esphome/assets/17097350/9d6f5608-69e0-4551-bffc-eef259465b8f)
 
-
-
-Select the created virtual machine from the left side and open Settings
-
-
-
-
-Click Network and select the attached to section bridge adapter from any adapter section
-Select your own internet from the name section
-
-
-
-
-Optionally choose the pc sound controller from the Sound section
-
-
-
-
-When all is done, Click Start and open it
-
-
-
-
-Wait for it to open
-
-
-
-
-After opening, open the ipv4 address and ":8123" added to the end in the browser and homeassistant is ready to use
-
-
-
-Finish.
+- Finish.
 
 # 2. Debian Home Assistant Supervised
 
 ## Setup Debian GNU/Linux
 
-###
+- First we need [Oracle VM](https://www.virtualbox.org/wiki/Downloads) (next, next setup) program 
+- Open the program and click New
 
-###
+![image](https://github.com/Hasatio/esphome/assets/17097350/ab33f1d8-3fb5-4e24-a825-f30ae62b78c2)
+
+- In the virtual machine name and operating system:
+   - Choose any name and folder path. 
+   - Select the downloaded [debian](https://www.debian.org/download) file from the ISO section
+
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/f19f5cd2-3780-4b52-8ff6-65f238f19fe5)
+
+- In unattended guest OS install setup:
+   - "username and password" sections can be edited as desired
+   - The "additional options" section can be edited as desired
+
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/81df39fb-429f-4c31-bd80-3db4ff176766)
+
+- In hardware:
+   - Select the minimum standard setting 1 core 2gb ram or optional more
+   - Enable efi (optional)
+
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/f3df1440-d291-4995-b6fe-c7b4bf32ef91)
+
+- In hard disk:
+   - Click on "create a virtual hard disk now" and you can leave the hard disk location and size at the standard setting or change them as desired.
+
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/e7bc66cf-d36b-427e-98dc-d1965a7bf205)
+
+- Click Finish
+
+- Select the created virtual machine from the left side and open Settings
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/43525fd1-8ac1-490a-aada-d5139bdeb49a)
+
+   - Click Network and select the attached to section bridge adapter from any adapter section
+
+   - Select your own internet from the name section
+
+   ![image](https://github.com/Hasatio/esphome/assets/17097350/2c80c2c8-cc6b-40d7-9794-c42bbc5b3f41)
+
+- When all is done, Click Start and open it
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/1d70f6cd-b5b8-4425-9ac9-0b56b20411ae)
+
+- Wait for it to open
+
+![image](https://github.com/Hasatio/esphome/assets/17097350/d8acc3c2-677a-42bb-b395-56e1e0322785)
+
+- Virtual linux debian ready
 
 ## Commands:
+
+- Enter the commands below one by one
 
 sudo -i or su -
 If "User is not in the sudoers file" error try the command:

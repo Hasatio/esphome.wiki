@@ -24,7 +24,7 @@
 
   ![image](https://github.com/Hasatio/esphome/assets/17097350/e7bc66cf-d36b-427e-98dc-d1965a7bf205)
 
-  - Click New and select the downloaded [haos](https://github.com/home-assistant/operating-system/releases/) file
+  - Click New and select the downloaded [haos](https://github.com/home-assistant/operating-system/releases/) file (Download the file with vdi.zip extension and extract it)
 
   ![image](https://github.com/Hasatio/esphome/assets/17097350/3c51c4aa-7edc-43bc-a83d-ed65512a8a7f)
 

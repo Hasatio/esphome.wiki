@@ -38,7 +38,7 @@ esphome version
 ![image](https://github.com/Hasatio/esphome/assets/17097350/145e8417-2c31-4550-a500-2d69544d6246)
 </details>
 
-### Mac
+- ### Mac
 <details>
 
 - There are no tested installation instructions for Mac. ESPHome does support Mac & will run with no problem. Contributions are welcome!
@@ -49,7 +49,7 @@ esphome version
 ```
 </details>
 
-### Linux
+- ### Linux
 <details>
 
 - Your distribution probably already has Python installed. Confirm that it is at least version 3.9:

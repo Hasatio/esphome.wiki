@@ -146,8 +146,10 @@
 
    ![image](https://github.com/Hasatio/esphome/assets/17097350/9910607d-b035-4fcd-b139-5f4fd2e93333)
 
-   - ## Install Git
+   - ## Install Git (Optional)
 
+      - Download Git from [the official site](https://git-scm.com/downloads) and install the program by clicking next, next, as if you were installing a standard program.
+      
    </details>
 
 - <details><summary><h1>ESPHome Homeassistant</h1></summary>

@@ -2,10 +2,10 @@
 - # ESPHome Cli
 <details>
 
-## Setup Python
+## 1. Setup Python
 
-- ### Windows 
-<details open>
+- ### Windows
+<details>
 
 - Download Python from [the official site](https://www.python.org/downloads/).
 
@@ -86,7 +86,7 @@ If you get an error like “Command not found”, you need to add the binary to 
 To set this permanently, you can run echo 'export PATH=$PATH:$HOME/.local/bin' >> $HOME/.bashrc, then log out and back in.
 </details>
 
-## New Yaml/Project file
+## 2. New Yaml/Project file
 
 - Open terminal by typing "cmd" on run or start 
 - Run the command below and write where you want the file to be created in the "folder path" section.
@@ -127,9 +127,9 @@ Yaml file has been created
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/038c4ab6-5ee7-47c9-a499-6d0a9e103e14)
 
-## Upload device
+## 3. Upload device
 
-- Open git terminal by typing "git cmd" on start
+- Open git terminal by typing "cmd" on start or run
 - Using the command below, enter the location of the yaml file to be created or used in the **"folder path"** section.
 ```c++
 cd /d "folder path"
@@ -149,7 +149,7 @@ esphome run test.yaml
 - # ESPHome Homeassistant
 <details>
 
-## Setup ([Homeassistant](https://github.com/Hasatio/esphome/wiki/Home-Assistant) is needed)
+## 1. Setup ([Homeassistant](https://github.com/Hasatio/esphome/wiki/Home-Assistant) required)
 
 - Click for add-on [link](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome&repository_url=https%3A%2F%2Fgithub.com%2Fesphome%2Fhome-assistant-addon)
    - Click "OPEN LINK"
@@ -165,7 +165,7 @@ esphome run test.yaml
    ![image](https://github.com/Hasatio/esphome/assets/17097350/4ed5b5f9-ffa5-4ae5-822f-55c631e2f769)
 
 
-## Add Device
+## 2. Add Device
 
 - Open Home Assistant - ESPHome and Click "NEW DEVICE"
 

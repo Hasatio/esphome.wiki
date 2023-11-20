@@ -52,7 +52,7 @@
    </details>
 
    <details>
-   <summary><h4>Linux</h4></summary>
+   <summary><h5>Linux</h5></summary>
 
    - Your distribution probably already has Python installed. Confirm that it is at least version 3.9:
    ```bash

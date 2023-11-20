@@ -1,5 +1,5 @@
 - ## ESPHome can be installed in two different ways:
-# 1. ESPHome Cli
+- # ESPHome Cli
 <details>
 
 ## Setup Python
@@ -146,7 +146,7 @@ esphome run test.yaml
 
 </details>
 
-# 2. ESPHome Homeassistant
+- # ESPHome Homeassistant
 <details>
 
 ## Setup ([Homeassistant](https://github.com/Hasatio/esphome/wiki/Home-Assistant) is needed)

@@ -1,7 +1,8 @@
-## ESPHome can be installed in two different ways:
+- ## ESPHome can be installed in two different ways:
 # 1. ESPHome Cli
 <details>
-## Setup
+
+## Setup Python
 
 ### Windows 
 <details open>
@@ -129,7 +130,7 @@ Yaml file has been created
 ## Upload device
 
 - Open terminal by typing "cmd" on run or start 
-- Run the command below and write where you want the file to be created in the "folder path" section.
+- Using the command below, enter the location of the yaml file to be created or used in the **"folder path"** section.
 ```c++
 cd /d "folder path"
 ```

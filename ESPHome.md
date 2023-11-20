@@ -2,9 +2,7 @@
 
 - <details><summary><h1>ESPHome Cli</h1></summary>
 
-   ## 1. Setup
-
-   ### Install Python
+   ## 1. Install Python and Setup ESPHome
 
    <details>
    <summary>Windows</summary>
@@ -154,7 +152,7 @@
 
 - <details><summary><h1>ESPHome Homeassistant</h1></summary>
 
-   ## 1. Setup ([Homeassistant](https://github.com/Hasatio/esphome/wiki/Home-Assistant) required)
+   ## 1. Setup ESPHome ([Homeassistant](https://github.com/Hasatio/esphome/wiki/Home-Assistant) required)
 
    - Click for add-on [link](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome&repository_url=https%3A%2F%2Fgithub.com%2Fesphome%2Fhome-assistant-addon) and click "OPEN LINK"
 

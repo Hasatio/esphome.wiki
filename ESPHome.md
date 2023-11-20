@@ -4,7 +4,7 @@
 
 ## Setup Python
 
-### Windows 
+- ### Windows 
 <details open>
 
 - Download Python from [the official site](https://www.python.org/downloads/).
@@ -129,7 +129,7 @@ Yaml file has been created
 
 ## Upload device
 
-- Open terminal by typing "cmd" on run or start 
+- Open git terminal by typing "git cmd" on start
 - Using the command below, enter the location of the yaml file to be created or used in the **"folder path"** section.
 ```c++
 cd /d "folder path"
@@ -140,7 +140,7 @@ cd /d "folder path"
 esphome run test.yaml
 ```
 
-- When the compile process is completed, if the device is connected to both usb and wifi, it asks which one to use to install the program. preference is personal, desired can be chosen. if it is not connected to usb or wifi connection, it will automatically install using the other option, it does not ask for selection. 
+- When the compile process is completed, if the device is connected to both usb and wifi, it asks which one to use to install the program. preference is personal, desired can be chosen. The first program needs to be via the USB option. if it is not connected to usb or wifi connection, it will automatically install using the other option, it does not ask for selection.
 
 ![image](https://github.com/Hasatio/esphome/assets/17097350/9910607d-b035-4fcd-b139-5f4fd2e93333)
 
